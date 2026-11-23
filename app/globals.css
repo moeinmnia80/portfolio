@@ -1,0 +1,461 @@
+@import "tailwindcss";
+@import "@moeinmnia/motion/styles.css";
+
+/* =============================================================================
+   COLOR PALETTES  —  the only place colors live.
+   Persian color names. Every route renders inside <Shell palette="…"> (components/Shell.tsx,
+   used by app/<route>/layout.tsx), so changing a route's colors = changing that one prop,
+   or editing the variables of its palette below. Any element can also opt in locally with
+   data-palette="name" (the package cards on the home page do this for their swatches).
+
+   Tokens (all components use ONLY these, through the Tailwind names in @theme):
+     --ink         page background            bg-ink
+     --panel       raised surface             bg-panel
+     --paper       main text                  text-paper
+     --dim         secondary text             text-dim
+     --line        hairlines / borders        border-line
+     --accent      primary highlight          bg-accent text-accent
+     --on-accent   text on top of --accent    text-on-accent
+     --accent-2    secondary highlight        bg-accent-2 text-accent-2
+     --on-accent-2 text on top of --accent-2  text-on-accent-2
+     --footer      footer background          bg-footer
+     --on-footer   text on the footer         text-on-footer
+   ========================================================================== */
+
+/* ZAR · زر (gold) on charcoal: home.
+   Feeling to give a visitor in the first second: "reliable, and with an eye for craft".
+   - neutral charcoal background (no blue cast): the page recedes and the work stands out
+   - gold accent: craftsmanship, premium quality, optimism; it is also the one color that draws the eye
+   - turquoise second accent: clarity and creativity, a nod to Persian ceramics
+   - warm paper text instead of pure white: less glare, feels hand-made */
+:root,
+[data-palette="zar"],
+:root:has([data-shell-palette="zar"]) {
+  --ink: #0d0d0e;
+  --panel: #161617;
+  --paper: #f4f0e6;
+  --dim: #a3a09a;
+  --line: rgb(255 255 255 / 0.11);
+  --accent: #ffc247;
+  --on-accent: #1a1200;
+  --accent-2: #4fd8c4;
+  --on-accent-2: #021e1a;
+  --footer: #f4f0e6;
+  --on-footer: #0d0d0e;
+}
+
+/* FIROUZEH · فیروزه‌ای (turquoise) + LAJEVARD (lapis): motion package.
+   Cool, analogous colors read as fluid, precise and calm: motion should feel effortless. */
+[data-palette="firouzeh"],
+:root:has([data-shell-palette="firouzeh"]) {
+  --ink: #031514;
+  --panel: #0a2523;
+  --paper: #eaf6f3;
+  --dim: #8db1aa;
+  --line: rgb(190 255 245 / 0.12);
+  --accent: #3fe0cb;
+  --on-accent: #02201d;
+  --accent-2: #6a9bff;
+  --on-accent-2: #04123a;
+  --footer: #dff3ee;
+  --on-footer: #031514;
+}
+
+/* ANARI · اناری (pomegranate) + ZAFERANI · زعفرانی (saffron): perfscope package.
+   Red to amber is the language of heat maps and alerts: a profiler should look like it is pointing at problems. */
+[data-palette="anari"],
+:root:has([data-shell-palette="anari"]) {
+  --ink: #0c0507;
+  --panel: #1b0c10;
+  --paper: #f8ede7;
+  --dim: #b79d97;
+  --line: rgb(255 210 200 / 0.12);
+  --accent: #ff5d57;
+  --on-accent: #1a0303;
+  --accent-2: #f5a73b;
+  --on-accent-2: #1f1200;
+  --footer: #f8ede7;
+  --on-footer: #0c0507;
+}
+
+/* Spare palettes, ready for the next packages ------------------------------ */
+
+/* Lajevard · لاجوردی (lapis) + Firouzeh */
+[data-palette="lajevard"],
+:root:has([data-shell-palette="lajevard"]) {
+  --ink: #050a1d;
+  --panel: #0e1634;
+  --paper: #edf0fb;
+  --dim: #94a0c8;
+  --line: rgb(180 200 255 / 0.12);
+  --accent: #6c93ff;
+  --on-accent: #050a1d;
+  --accent-2: #3fe0cb;
+  --on-accent-2: #02201d;
+  --footer: #e4e9fb;
+  --on-footer: #050a1d;
+}
+
+/* Zomorrodi · زمردی (emerald) + Narenji · نارنجی (orange) */
+[data-palette="zomorrodi"],
+:root:has([data-shell-palette="zomorrodi"]) {
+  --ink: #04100b;
+  --panel: #0b2118;
+  --paper: #ecf6f0;
+  --dim: #8eb09f;
+  --line: rgb(190 255 220 / 0.12);
+  --accent: #34d889;
+  --on-accent: #03180e;
+  --accent-2: #ff9a3d;
+  --on-accent-2: #241000;
+  --footer: #e1f1e8;
+  --on-footer: #04100b;
+}
+
+/* BANAFSH · بنفش (violet) + GOL-E-SORKH (rose): ui package.
+   Violet = imagination and customization, the color of design systems; rose keeps it friendly. */
+[data-palette="banafsh"],
+:root:has([data-shell-palette="banafsh"]) {
+  --ink: #0a0613;
+  --panel: #17102b;
+  --paper: #f3eefb;
+  --dim: #a496c4;
+  --line: rgb(220 200 255 / 0.12);
+  --accent: #a78bfa;
+  --on-accent: #0f0720;
+  --accent-2: #ff7aa8;
+  --on-accent-2: #260612;
+  --footer: #ebe3fa;
+  --on-footer: #0a0613;
+}
+
+/* Tailwind names -> palette tokens. `inline` makes utilities read var(--accent) at the element itself, so a
+   data-palette on any wrapper re-colors everything inside it; `static` keeps the variables even when unused. */
+@theme static inline {
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-paper: var(--paper);
+  --color-dim: var(--dim);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent-2: var(--on-accent-2);
+  --color-footer: var(--footer);
+  --color-on-footer: var(--on-footer);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* ------------------------------- base ------------------------------- */
+
+html {
+  background: var(--ink);
+  color: var(--paper);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: var(--ink);
+}
+.palette-root {
+  min-height: 100svh;
+  background: var(--ink);
+  color: var(--paper);
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+.h1,
+.h2 {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1320px;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+.btn-accent {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 1.05rem 1.75rem;
+  transition: filter 0.2s;
+}
+.btn-accent:hover {
+  filter: brightness(1.08);
+}
+
+/* nav: transparent at the top, blurred + hatched once scrolled (data-scrolled comes from useScrolled) */
+.nav {
+  transition: background 0.3s;
+}
+.nav[data-scrolled="true"],
+.nav[data-open="true"] {
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  backdrop-filter: blur(14px);
+}
+.nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: repeating-linear-gradient(
+    -60deg,
+    rgb(255 255 255 / 0.14) 0 1px,
+    transparent 1px 6px
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000,
+    transparent 22%,
+    transparent 78%,
+    #000
+  );
+}
+.nav[data-scrolled="true"]::after {
+  opacity: 1;
+}
+.nav a[data-active="true"],
+.nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
+/* zero-JS readout: --progress (0..1) written by scrollRail becomes "37%" */
+.rail-pct::after {
+  counter-reset: pct calc(var(--progress, 0) * 100);
+  content: counter(pct) "%";
+}
+
+.code pre {
+  background: transparent !important;
+  margin: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.canvas-in {
+  opacity: 0;
+  animation: canvas-in 1.4s 0.1s forwards;
+}
+@keyframes canvas-in {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .canvas-in {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ------------------------- section rail (right edge) ------------------------- */
+.srail {
+  position: fixed;
+  right: clamp(0.75rem, 1.6vw, 1.75rem);
+  top: 50%;
+  z-index: 40;
+  height: min(62vh, 30rem);
+  transform: translateY(-50%);
+}
+.srail-line {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: var(--line);
+}
+.srail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+.srail a {
+  position: absolute;
+  left: 50%;
+  top: var(--t);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  background: var(--ink);
+  transition: color 0.25s;
+}
+.srail a::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.srail a span:first-child {
+  position: relative;
+}
+.srail a[aria-current="true"],
+.srail a[data-passed="true"] {
+  color: var(--paper);
+}
+.srail a[aria-current="true"] {
+  color: var(--on-accent);
+}
+.srail a[aria-current="true"]::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.srail a[data-passed="true"]::before {
+  border-color: var(--accent);
+}
+.srail-tip {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  top: 50%;
+  translate: 8px -50%;
+  white-space: nowrap;
+  padding: 0.4rem 0.6rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+.srail a:hover .srail-tip,
+.srail a:focus-visible .srail-tip {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* ------------------------------ project mockups ------------------------------ */
+@keyframes pj-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+}
+@keyframes pj-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.pj-enter {
+  animation: pj-in 0.6s var(--reveal-ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+}
+.pj-bar {
+  transform-origin: bottom;
+  animation: pj-grow 0.9s var(--reveal-ease, cubic-bezier(0.2, 0.7, 0.2, 1))
+    both;
+  animation-delay: calc(var(--i, 0) * 60ms + 250ms);
+}
+.pj-poster {
+  transition: transform 0.45s var(--reveal-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+}
+.pj-stage:hover .pj-poster {
+  transform: translate3d(0, calc(var(--i, 0) * -3px - 4px), 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-enter,
+  .pj-bar {
+    animation: none;
+  }
+  .pj-poster {
+    transition: none;
+  }
+}
+
+/* ------------------------------ skills strip ------------------------------ */
+.skill-in {
+  transition:
+    opacity 0.6s var(--reveal-ease, cubic-bezier(0.2, 0.7, 0.2, 1))
+      var(--d, 0ms),
+    transform 0.6s var(--reveal-ease, cubic-bezier(0.2, 0.7, 0.2, 1))
+      var(--d, 0ms);
+}
+[data-pinned="true"] .skill-panel[data-on="false"] .skill-in {
+  opacity: 0;
+  transform: translate3d(36px, 0, 0);
+  transition-duration: 0.25s;
+  transition-delay: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-in {
+    transition: none;
+  }
+}
+
+/* packages mega menu: slides and fades instead of popping */
+.mega {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -10px, 0);
+  transition:
+    opacity 0.25s,
+    transform 0.35s var(--reveal-ease, cubic-bezier(0.2, 0.7, 0.2, 1)),
+    visibility 0s 0.35s;
+}
+.mega[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.25s,
+    transform 0.35s var(--reveal-ease, cubic-bezier(0.2, 0.7, 0.2, 1)),
+    visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mega {
+    transition: none;
+    transform: none;
+  }
+}
