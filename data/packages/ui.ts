@@ -4,32 +4,96 @@ export const ui: Pkg = {
   slug: "ui",
   name: "@moeinmnia/ui",
   tag: "UI components",
-  summary: "Fast, accessible, fully customizable UI components. Planned after perfscope.",
-  status: "Planned",
+  summary:
+    "Zero-dependency, copy-in React components. Native-first, CSS-skinnable and accessible: add only what you need with one command.",
+  status: "Released",
+  version: "0.1.0",
   palette: "banafsh",
   scene: "sphere",
-  // no repository yet: this is the profile until the package gets its own repo
-  repo: "https://github.com/moeinmnia80",
+  repo: "https://github.com/moeinmnia80/ui",
+  install: "npx @moeinmnia/ui init",
+  npm: "@moeinmnia/ui",
   marquee: [
-    "button", "dialog", "tabs", "menu", "combobox", "tooltip", "toast", "table", "form", "tokens",
-    "theming", "headless", "accessible", "tiny",
+    "button",
+    "dialog",
+    "select",
+    "tabs",
+    "popover",
+    "tooltip",
+    "dropdown-menu",
+    "toast",
+    "accordion",
+    "field",
+    "slider",
+    "pagination",
+    "skins",
+    "tokens",
+    "native dialog",
+    "RTL",
+    "zero dependencies",
+    "copy-in",
+    "MCP",
   ],
   hero: {
-    eyebrow: "Package · UI · Planned",
-    title: "Components that are fast and yours to shape.",
-    text: "A UI package built for speed and for customization: small bundles, accessibility built in, and design tokens you can restyle without fighting the components.",
+    eyebrow: "Package · UI · Released",
+    title: "Components you own, and shape in plain CSS.",
+    text: "One command copies the components you ask for into your project. No runtime dependencies, no provider, no Tailwind required. A skin is a CSS file, so a new look never means touching a component.",
   },
   facts: [
-    { value: "Planned", label: "status: nothing to install yet" },
-    { value: "Tiny", label: "goal: small client code, no runtime styling" },
-    { value: "Tokens", label: "goal: restyle without forking" },
+    { value: "0", label: "runtime dependencies; every primitive is built in-house" },
+    { value: "41", label: "components, on 12 tiny primitives you also own" },
+    { value: "5", label: "skins, plus light / dark, RTL and a sharp-corner shape" },
     { value: "MIT", label: "license, like the other packages" },
   ],
   strengths: [
-    ["Fast by default", "Server-component friendly, tiny client code, no runtime styling cost."],
-    ["Custom to the core", "Design tokens and slots, so a restyle never means a fork."],
-    ["Accessible", "Keyboard, focus and screen-reader behavior tested, not assumed."],
-    ["Works with motion", "Made to pair with @moeinmnia/motion for the finishing touches."],
+    [
+      "You own the code",
+      "The CLI copies source into your repo and records hashes in ui.lock.json. `ui diff` shows your edits against upstream, and `add` never overwrites them.",
+    ],
+    [
+      "Zero dependencies",
+      "Plain React and a small CSS file with variables. No Tailwind, no provider, no class-merging library. Your own CSS always wins, because everything ships in cascade layers.",
+    ],
+    [
+      "Native first",
+      "Dialog is a real <dialog>; Select, Popover, Tooltip, Menu and Toast use the Popover API. The browser gives focus trap, top layer and Escape. Each feature has a fallback.",
+    ],
+    [
+      "Skins, not forks",
+      "A skin only overrides tokens: colour, radius, depth, type, motion. Switch with one attribute on <html> or on any subtree, and square every corner with data-ui-shape.",
+    ],
+    [
+      "Accessible and RTL",
+      "WAI-ARIA patterns, visible focus, reduced motion, forced colors. Arrow keys and layout follow dir=rtl, and NumberInput reads Persian and Arabic digits.",
+    ],
+    [
+      "Budgeted and agent-ready",
+      "Every item has a gzip size budget enforced in CI. llms.txt, an agent skill and a read-only MCP server let coding agents install the right component.",
+    ],
   ],
-  upcomingExamples: ["Button and form controls", "Dialog and menu", "Data table", "Theming with tokens"],
+  setup: {
+    title: "Two commands, then import one CSS file.",
+    text: "init writes ui.json, the tokens and the skins you pick. add copies only the components you name, plus the tiny primitives they need. Needs Node 18+ and React 18+.",
+    lang: "bash",
+    code: `npx @moeinmnia/ui init --skin brutal     # config, tokens, optional skins
+npx @moeinmnia/ui add button dialog       # only what you ask for (+ its primitives)
+npx @moeinmnia/ui list                    # everything that is available`,
+  },
+  syntax: {
+    title: "Compound components you import and go.",
+    text: "Import the generated stylesheet once, then use the components from your own folder. Pick a skin with an attribute, on the whole page or on any subtree.",
+    lang: "tsx",
+    code: `import "./components/ui/ui.css"; // once, in your app entry
+import { Button } from "@/components/ui/button";
+import {
+  Dialog, DialogTrigger, DialogContent, DialogTitle,
+} from "@/components/ui/dialog";
+
+<html data-ui-skin="brutal" data-ui-theme="dark">
+
+<Dialog>
+  <DialogTrigger asChild><Button>Open</Button></DialogTrigger>
+  <DialogContent><DialogTitle>Hello</DialogTitle></DialogContent>
+</Dialog>`,
+  },
 };

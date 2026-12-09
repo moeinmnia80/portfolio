@@ -3,7 +3,7 @@ import { Stagger } from "@moeinmnia/motion/react";
 import type { Pkg } from "@/data/packages";
 import { formatCount, getDownloads } from "@/lib/npm";
 
-/** Four numbers about the package (size, dependencies, license...) plus the npm downloads once they exist. */
+/** Four numbers about the package (size, dependencies, license...) plus the total npm downloads since the first publish, once the package is published. */
 export async function PackageFacts({ pkg }: { pkg: Pkg }) {
   const downloads = await getDownloads(pkg.npm);
   const facts = [
@@ -14,8 +14,8 @@ export async function PackageFacts({ pkg }: { pkg: Pkg }) {
     ...(downloads
       ? [
           {
-            value: formatCount(downloads.month),
-            label: "npm downloads / month",
+            value: formatCount(downloads.total),
+            label: `total npm downloads since ${downloads.since}`,
           },
         ]
       : []),

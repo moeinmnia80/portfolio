@@ -4,8 +4,10 @@ export type Block =
   | { t: "code"; lang?: string; code: string }
   | { t: "list"; items: string[] }
   | { t: "note"; text: string }
-  /** rows: [name, type, default, description] */
-  | { t: "api"; rows: [string, string, string, string][] };
+  /** rows: [name, type, default, description]; `head` renames the four columns (empty strings hide a column) */
+  | { t: "api"; rows: [string, string, string, string][]; head?: [string, string, string, string]; caption?: string }
+  /** a live example: `id` is the name of the demo function in components/ui-demo/examples, its code is shown beside it */
+  | { t: "demo"; id: string; title?: string; text?: string; wide?: boolean };
 
 export type DocSection = { id: string; title: string; blocks: Block[] };
 

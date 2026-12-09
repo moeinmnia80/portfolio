@@ -2,6 +2,8 @@ import { Reveal } from "@moeinmnia/motion/react";
 
 import type { Block, DocSection } from "@/data/docs";
 import { CodeBlock } from "@/components/CodeBlock";
+import { DemoFrame } from "@/components/ui-demo/DemoFrame";
+import { uiExamples } from "@/data/docs/ui-examples.generated";
 
 /** `like this` inside a string becomes <code> */
 export const inline = (text: string) =>
@@ -38,35 +40,51 @@ async function BlockView({ b }: { b: Block }) {
       return (
         <p className="max-w-3xl border-l-2 border-accent bg-panel px-4 py-3 text-sm text-paper/90">{inline(b.text)}</p>
       );
-    case "api":
+    case "api": {
+      const head = b.head ?? ["Name", "Type", "Default", "Description"];
+      const show = head.map((h) => h !== "");
       return (
         <div className="overflow-x-auto border border-line">
           <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
-            <caption className="sr-only">Options</caption>
+            <caption className="sr-only">{b.caption ?? "Options"}</caption>
             <thead>
               <tr className="label border-b border-line bg-panel text-dim">
-                {["Name", "Type", "Default", "Description"].map((h) => (
-                  <th key={h} scope="col" className="px-4 py-3 font-medium">
-                    {h}
-                  </th>
-                ))}
+                {head.map((h, i) =>
+                  show[i] ? (
+                    <th key={i} scope="col" className="px-4 py-3 font-medium">
+                      {h}
+                    </th>
+                  ) : null,
+                )}
               </tr>
             </thead>
             <tbody>
-              {b.rows.map(([name, type, def, desc]) => (
-                <tr key={name} className="border-b border-line last:border-0 align-top">
+              {b.rows.map(([name, type, def, desc], r) => (
+                <tr key={`${name}-${r}`} className="border-b border-line last:border-0 align-top">
                   <th scope="row" className="px-4 py-3 font-mono font-normal text-accent">
                     {name}
                   </th>
-                  <td className="px-4 py-3 font-mono text-xs text-paper/80">{type}</td>
-                  <td className="px-4 py-3 font-mono text-xs text-dim">{def}</td>
-                  <td className="px-4 py-3 text-dim">{inline(desc)}</td>
+                  {show[1] && <td className="px-4 py-3 font-mono text-xs text-paper/80">{type}</td>}
+                  {show[2] && <td className="px-4 py-3 font-mono text-xs text-dim">{def}</td>}
+                  {show[3] && <td className="px-4 py-3 text-dim">{inline(desc)}</td>}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       );
+    }
+    case "demo": {
+      const code = uiExamples[b.id];
+      if (!code) throw new Error(`Missing live example: ${b.id}`);
+      return (
+        <div className="grid min-w-0 gap-3">
+          {b.title && <h3 className="text-xl font-semibold tracking-tight">{b.title}</h3>}
+          {b.text && <p className="max-w-3xl leading-relaxed text-dim">{inline(b.text)}</p>}
+          <DemoFrame id={b.id} code={<CodeBlock code={code} lang="tsx" />} />
+        </div>
+      );
+    }
   }
 }
 

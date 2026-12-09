@@ -9,7 +9,7 @@ export type SidebarGroup = { group: string; pages: { slug: string; title: string
 export function DocsSidebar({ base, groups }: { base: string; groups: SidebarGroup[] }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Documentation" className="lg:sticky lg:top-24 lg:self-start">
+    <nav aria-label="Documentation" className="lg:sticky lg:top-24 lg:max-h-[calc(100svh-7rem)] lg:self-start lg:overflow-y-auto lg:pr-2">
       {groups.map((g) => (
         <div key={g.group} className="mb-6">
           <h2 className="label mb-2 text-dim">{g.group}</h2>

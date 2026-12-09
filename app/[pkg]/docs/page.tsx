@@ -48,8 +48,8 @@ export default async function DocsIndex({ params }: { params: Promise<{ pkg: str
             href={`/${slug}/docs/examples`}
             index={pages.length}
             kind="Examples"
-            title={slug === "motion" ? "Live examples" : "Examples"}
-            text={slug === "motion" ? "Every effect running, with its code next to it." : "What the examples will cover."}
+            title={slug === "motion" || slug === "ui" ? "Live examples" : "Examples"}
+            text={slug === "motion" ? "Every effect running, with its code next to it." : slug === "ui" ? "The skins side by side, and every component running." : "What the examples will cover."}
             cta="Open →"
           />
         </Stagger>

@@ -1,3 +1,5 @@
+/* cascade order: the @moeinmnia/ui layers sit below Tailwind's `components` and `utilities`, so a utility class on a ui component wins */
+@layer theme, base, ui.tokens, ui.skin, ui.components, components, utilities;
 @import "tailwindcss";
 @import "@moeinmnia/motion/styles.css";
 
