@@ -15,5 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...getDocs(p.slug).map((d) => `/${p.slug}/docs/${d.slug}`),
     ]),
   ];
-  return paths.map((path) => ({ url: `${site.url}${path}`, changeFrequency: "monthly", priority: path === "" ? 1 : 0.7 }));
+  return paths.map((path) => ({
+    url: `${site.url}${path}`,
+    changeFrequency: "monthly",
+    priority: path === "" ? 1 : 0.7,
+  }));
 }

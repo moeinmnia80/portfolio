@@ -13,6 +13,11 @@ export const motion: Pkg = {
   repo: "https://github.com/moeinmnia80/motion",
   install: "npm i @moeinmnia/motion",
   npm: "@moeinmnia/motion",
+  examples: {
+    nav: "Live examples",
+    title: "Live examples",
+    text: "Every effect running, with its code next to it.",
+  },
   marquee: [
     "reveal",
     "stagger",

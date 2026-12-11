@@ -5,6 +5,8 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { DemoFrame } from "@/components/ui-demo/DemoFrame";
 import { uiExamples } from "@/data/docs/ui-examples.generated";
 
+import { widgets } from "./widgets";
+
 /** `like this` inside a string becomes <code> */
 export const inline = (text: string) =>
   text.split("`").map((part, i) =>
@@ -82,6 +84,15 @@ async function BlockView({ b }: { b: Block }) {
           {b.title && <h3 className="text-xl font-semibold tracking-tight">{b.title}</h3>}
           {b.text && <p className="max-w-3xl leading-relaxed text-dim">{inline(b.text)}</p>}
           <DemoFrame id={b.id} code={<CodeBlock code={code} lang="tsx" />} />
+        </div>
+      );
+    }
+    case "widget": {
+      return (
+        <div className="grid min-w-0 gap-3">
+          {b.title && <h3 className="text-xl font-semibold tracking-tight">{b.title}</h3>}
+          {b.text && <p className="max-w-3xl leading-relaxed text-dim">{inline(b.text)}</p>}
+          {widgets[b.id]()}
         </div>
       );
     }

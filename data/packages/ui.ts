@@ -13,6 +13,11 @@ export const ui: Pkg = {
   repo: "https://github.com/moeinmnia80/ui",
   install: "npx @moeinmnia/ui init",
   npm: "@moeinmnia/ui",
+  examples: {
+    nav: "Live examples",
+    title: "Live examples",
+    text: "The skins side by side, and every component running.",
+  },
   marquee: [
     "button",
     "dialog",

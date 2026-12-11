@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { getDocs } from "@/data/docs";
 import { packages } from "@/data/packages";
 import { site } from "@/data/site";
+import { formatCount, getDownloads } from "@/lib/npm";
 
 import { Breadcrumbs } from "./Breadcrumbs";
 import { Footer } from "./Footer";
@@ -23,16 +24,35 @@ const crumbLabels = (): Record<string, string> => {
 };
 
 /**
+ * The three most downloaded packages (total since first publish, same figure the package pages show), for
+ * the mega menu. getDownloads is cached for an hour, so this adds no wait for visitors. A package whose
+ * count is unavailable (unpublished, npm unreachable) ranks last; if no count is available at all, the
+ * order stays the one in data/packages.
+ */
+const topPackages = async () => {
+  const counts = await Promise.all(packages.map((p) => getDownloads(p.npm)));
+  return packages
+    .map((p, i) => ({ slug: p.slug, total: counts[i]?.total ?? -1, i }))
+    .sort((a, b) => b.total - a.total || a.i - b.i)
+    .slice(0, 3)
+    .map(({ slug, total }) => ({
+      slug,
+      downloads: total >= 0 ? formatCount(total) : undefined,
+    }));
+};
+
+/**
  * Page chrome + color palette for one route: skip link, header (routes), breadcrumbs, the section
  * rail on the right edge, footer. `palette` is a name from app/globals.css.
  */
-export function Shell({
+export async function Shell({
   palette,
   children,
 }: {
   palette: string;
   children: ReactNode;
 }) {
+  const top = await topPackages();
   return (
     <div
       data-palette={palette}
@@ -42,7 +62,7 @@ export function Shell({
       <a href="#main" className="skip-link label">
         Skip to content
       </a>
-      <Nav />
+      <Nav top={top} />
       <ScrollProgress className="text-accent" />
       <Breadcrumbs labels={crumbLabels()} baseUrl={site.url} />
       <SectionRail />

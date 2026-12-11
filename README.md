@@ -38,6 +38,8 @@ number of the section you are in lights up). Breadcrumbs sit under the header (w
 | **Packages** (menu, home grid, `/packages`, footer, sitemap, routes) | `data/packages.ts` |
 | Docs of a package | `data/docs/<slug>.ts` (register it in `data/docs/index.ts`) |
 | Live examples of the motion package | `components/motion/registry.ts` + `components/motion/demos.tsx` |
+| Icon package: browser, playground, CLI builder | `components/icon-demo/`; docs blocks of type `widget` are registered in `components/package/widgets.tsx` |
+| Which packages have a live examples page | `components/package/examples/registry.tsx` (+ `examples` in `data/packages/<slug>.ts` for its sidebar entry) |
 | **Colors** | `app/globals.css`, section "COLOR PALETTES" |
 | three.js scenes | `components/three/scenes/` (`sphere`, `wave`, `warp`) |
 
@@ -59,6 +61,7 @@ All colors are CSS variables in one block of `app/globals.css`; components only 
 | `firouzeh` · فیروزه‌ای turquoise + lapis | `/motion` | Cool analogous colors read as fluid, precise and calm: motion should feel effortless |
 | `anari` · اناری pomegranate + زعفرانی saffron | `/perfscope` | Red to amber is the language of heat maps and alerts: a profiler points at problems |
 | `banafsh` · بنفش violet + rose | `/ui` | Imagination and customization, the color of design systems |
+| `sabzeh` · سبزه green on lapis, + `merjan` coral | `/icon` | Three hues: a lapis night, sprout green for what is live, one warm coral note. Also sets `--wash-1..3`, the blues of the grain scene |
 | `lajevard`, `zomorrodi` | spare, and project previews | ready for the next packages |
 
 Every foreground/background pair was checked for WCAG AA contrast.
@@ -82,3 +85,10 @@ fewer particles on phones, and render a single still frame with `prefers-reduced
 ## Deploy
 
 Vercel: import the repo and set `NEXT_PUBLIC_SITE_URL` to your domain (used for the sitemap, canonical URLs and JSON-LD).
+
+## The icon package on this site
+
+`@moeinmnia/icon` is a normal dependency, like `motion`. Everything the site says about it that can drift is read from
+the installed package instead of typed in: the version (`@moeinmnia/icon/package.json`) and the number of icons
+(`@moeinmnia/icon/catalog.json`, through `lib/icon-catalog.ts`). The icon browser, the CLI builder and the facts on
+`/icon` therefore follow the package: publish a bigger set, `npm i @moeinmnia/icon@latest`, deploy.

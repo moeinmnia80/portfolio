@@ -4,7 +4,7 @@ import { Reveal, SplitText, Spotlight, Stagger } from "@moeinmnia/motion/react";
 
 import { DocCard } from "@/components/package/docs/DocCard";
 import { getDocs } from "@/data/docs";
-import { getPackage, packages } from "@/data/packages";
+import { examplesOf, getPackage, packages } from "@/data/packages";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => packages.map((p) => ({ pkg: p.slug }));
@@ -20,6 +20,7 @@ export default async function DocsIndex({ params }: { params: Promise<{ pkg: str
   const pkg = getPackage(slug);
   if (!pkg) notFound();
   const pages = getDocs(slug);
+  const examples = examplesOf(pkg);
 
   return (
     <div>
@@ -48,8 +49,8 @@ export default async function DocsIndex({ params }: { params: Promise<{ pkg: str
             href={`/${slug}/docs/examples`}
             index={pages.length}
             kind="Examples"
-            title={slug === "motion" || slug === "ui" ? "Live examples" : "Examples"}
-            text={slug === "motion" ? "Every effect running, with its code next to it." : slug === "ui" ? "The skins side by side, and every component running." : "What the examples will cover."}
+            title={examples.title}
+            text={examples.text}
             cta="Open →"
           />
         </Stagger>

@@ -9,7 +9,7 @@ export const perfscope: Pkg = {
   status: "Released",
   version: "1.1.1",
   palette: "anari",
-  scene: "sea",
+  scene: "warp",
   repo: "https://github.com/moeinmnia80/perfscope",
   install: "npm i -D @moeinmnia/perfscope",
   npm: "@moeinmnia/perfscope",

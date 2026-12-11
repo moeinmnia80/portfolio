@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { MotionExamples } from "@/components/motion/MotionExamples";
-import { UiExamples } from "@/components/ui-demo/UiExamples";
+import { liveExamples } from "@/components/package/examples/registry";
 import { UpcomingExamples } from "@/components/package/examples/UpcomingExamples";
 import { getPackage, packages } from "@/data/packages";
 
@@ -20,7 +19,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Examples({ params }: Props) {
   const pkg = getPackage((await params).pkg);
   if (!pkg) notFound();
-  if (pkg.slug === "motion") return <MotionExamples />;
-  if (pkg.slug === "ui") return <UiExamples />;
-  return <UpcomingExamples pkg={pkg} />;
+  const Live = liveExamples[pkg.slug];
+  return Live ? <Live /> : <UpcomingExamples pkg={pkg} />;
 }

@@ -17,7 +17,7 @@ export function Packages() {
         All my packages. One place.
       </Reveal>
       <Spotlight selector=".pkg" className="mt-14">
-        <Stagger step={80} className="grid gap-px bg-line md:grid-cols-2 lg:grid-cols-3">
+        <Stagger step={80} className="grid gap-px bg-line md:grid-cols-2">
           {packages.map((p) => (
             <article
               key={p.slug}

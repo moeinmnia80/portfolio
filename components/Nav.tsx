@@ -14,7 +14,15 @@ const statusTone: Record<Pkg["status"], string> = {
   Planned: "text-dim border-line",
 };
 
-function PackageCard({ p, onNavigate }: { p: Pkg; onNavigate: () => void }) {
+function PackageCard({
+  p,
+  onNavigate,
+  downloads,
+}: {
+  p: Pkg;
+  onNavigate: () => void;
+  downloads?: string;
+}) {
   return (
     <li
       data-palette={p.palette}
@@ -41,11 +49,27 @@ function PackageCard({ p, onNavigate }: { p: Pkg; onNavigate: () => void }) {
       >
         Open →
       </span>
+      {downloads && (
+        <span className="label absolute bottom-5 right-5 text-[11px] text-dim">
+          {downloads} downloads
+        </span>
+      )}
     </li>
   );
 }
 
-export function Nav() {
+/** one entry of the mega menu: a package and its formatted total downloads (when npm answered) */
+export type NavTop = { slug: string; downloads?: string };
+
+/**
+ * `top` is the three most downloaded packages, ranked on the server (components/Shell.tsx). The desktop mega
+ * menu shows exactly those; "Browse all packages" and the mobile menu list every package.
+ */
+export function Nav({ top }: { top: NavTop[] }) {
+  const megaPackages = top.flatMap(({ slug, downloads }) => {
+    const p = packages.find((x) => x.slug === slug);
+    return p ? [{ p, downloads }] : [];
+  });
   const pathname = usePathname();
   const home = pathname === "/";
   const bar = useScrolled<HTMLElement>();
@@ -266,8 +290,9 @@ export function Nav() {
           <div>
             <p className="label text-accent">Packages</p>
             <p className="mt-3 text-sm leading-relaxed text-dim">
-              Small, focused tools I build and publish. Each one has its own
-              page with docs and live examples.
+              Small, focused tools I build and publish. These are the most
+              downloaded; each one has its own page with docs and live
+              examples.
             </p>
             <Link
               href="/packages"
@@ -278,8 +303,13 @@ export function Nav() {
             </Link>
           </div>
           <ul className="grid auto-rows-fr gap-px border border-line bg-line md:grid-cols-2 xl:grid-cols-3">
-            {packages.map((p) => (
-              <PackageCard key={p.slug} p={p} onNavigate={closeAll} />
+            {megaPackages.map(({ p, downloads }) => (
+              <PackageCard
+                key={p.slug}
+                p={p}
+                downloads={downloads}
+                onNavigate={closeAll}
+              />
             ))}
           </ul>
         </div>

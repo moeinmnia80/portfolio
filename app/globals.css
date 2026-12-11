@@ -82,6 +82,22 @@
 
 /* Spare palettes, ready for the next packages ------------------------------ */
 
+/* Zomorrodi · زمردی (emerald) + Narenji · نارنجی (orange) */
+[data-palette="zomorrodi"],
+:root:has([data-shell-palette="zomorrodi"]) {
+  --ink: #04100b;
+  --panel: #0b2118;
+  --paper: #ecf6f0;
+  --dim: #8eb09f;
+  --line: rgb(190 255 220 / 0.12);
+  --accent: #34d889;
+  --on-accent: #03180e;
+  --accent-2: #ff9a3d;
+  --on-accent-2: #241000;
+  --footer: #e1f1e8;
+  --on-footer: #04100b;
+}
+
 /* Lajevard · لاجوردی (lapis) + Firouzeh */
 [data-palette="lajevard"],
 :root:has([data-shell-palette="lajevard"]) {
@@ -98,20 +114,25 @@
   --on-footer: #050a1d;
 }
 
-/* Zomorrodi · زمردی (emerald) + Narenji · نارنجی (orange) */
-[data-palette="zomorrodi"],
-:root:has([data-shell-palette="zomorrodi"]) {
-  --ink: #04100b;
-  --panel: #0b2118;
-  --paper: #ecf6f0;
-  --dim: #8eb09f;
-  --line: rgb(190 255 220 / 0.12);
-  --accent: #34d889;
-  --on-accent: #03180e;
-  --accent-2: #ff9a3d;
-  --on-accent-2: #241000;
-  --footer: #e1f1e8;
-  --on-footer: #04100b;
+/* SABZEH · سبزه (Nowruz sprouts) on LAJEVARD · لاجورد (lapis) + MERJAN · مرجان (coral): icon package.
+   Three hues on purpose: a lapis night, sprout green for what is live, coral for the one warm note.
+   --wash-1..3 are the three blues the grain scene paints with (royal blue, turquoise, sky). */
+[data-palette="sabzeh"],
+:root:has([data-shell-palette="sabzeh"]) {
+  --ink: #040818;
+  --panel: #0a1238;
+  --paper: #eef3ff;
+  --dim: #9aa9d8;
+  --line: rgb(170 200 255 / 0.13);
+  --accent: #5cf27f;
+  --on-accent: #02160a;
+  --accent-2: #ff6f86;
+  --on-accent-2: #2a0309;
+  --footer: #e6edff;
+  --on-footer: #040818;
+  --wash-1: #2447e0;
+  --wash-2: #1fa3a6;
+  --wash-3: #5b8cff;
 }
 
 /* BANAFSH · بنفش (violet) + GOL-E-SORKH (rose): ui package.

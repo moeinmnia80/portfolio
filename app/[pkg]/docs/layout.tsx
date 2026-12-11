@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { PackageTabs } from "@/components/package/PackageTabs";
 import { DocsSidebar, type SidebarGroup } from "@/components/package/DocsSidebar";
 import { getDocs } from "@/data/docs";
-import { getPackage } from "@/data/packages";
+import { examplesOf, getPackage } from "@/data/packages";
 
 export default async function DocsLayout({
   children,
@@ -24,7 +24,7 @@ export default async function DocsLayout({
     g.pages.push({ slug: d.slug, title: d.title });
   }
 
-  groups.push({ group: "Examples", pages: [{ slug: "examples", title: "Live examples" }] });
+  groups.push({ group: "Examples", pages: [{ slug: "examples", title: examplesOf(pkg).nav }] });
 
   return (
     <>

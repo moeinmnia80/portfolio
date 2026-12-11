@@ -42,4 +42,10 @@ export type Pkg = {
   syntax?: PkgSyntax;
   /** example titles shown while a package has no live examples yet */
   upcomingExamples?: string[];
+  /**
+   * How the package's examples page is presented (sidebar entry and the card on the docs index).
+   * Omit it while the package has no live examples. The page itself is registered in
+   * components/package/examples/registry.tsx.
+   */
+  examples?: { nav: string; title: string; text: string };
 };

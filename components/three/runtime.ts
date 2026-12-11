@@ -10,10 +10,19 @@ export type Palette = {
   paper: Color;
   /** secondary text color: used for lines and quiet marks */
   dim: Color;
+  /** the route background */
+  ink: Color;
+  /**
+   * Three hues for scenes that paint a whole field instead of particles (the grain scene). A palette can set
+   * --wash-1..3; without them the washes fall back to the accents, so every palette works with every scene.
+   */
+  wash: [Color, Color, Color];
 };
 
 export type SceneCtx = {
   scene: Scene;
+  /** for scenes that render off screen first (the grain scene draws its field into a small target) */
+  renderer: WebGLRenderer;
   camera: PerspectiveCamera;
   palette: Palette;
   /** smoothed pointer, -1..1 (x right, y up) */
@@ -83,6 +92,12 @@ export function mountScene(host: HTMLElement, factory: SceneFactory): () => void
     dim: readColor(cs, "--dim", "#a3a09a"),
     dark: accent.clone().multiplyScalar(0.55),
     light: accent.clone().lerp(new Color("#ffffff"), 0.38),
+    ink: readColor(cs, "--ink", "#0d0d0e"),
+    wash: [
+      readColor(cs, "--wash-1", cs.getPropertyValue("--accent-2").trim() || "#46d3c0"),
+      readColor(cs, "--wash-2", cs.getPropertyValue("--accent").trim() || "#ffc247"),
+      readColor(cs, "--wash-3", cs.getPropertyValue("--paper").trim() || "#f3efe6"),
+    ],
   };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lite = matchMedia("(max-width: 640px)").matches || (navigator.hardwareConcurrency ?? 8) <= 4;
@@ -98,7 +113,7 @@ export function mountScene(host: HTMLElement, factory: SceneFactory): () => void
   const target = { x: 0, y: 0, inside: false };
   const size = { w: 1, h: 1 };
   const pixelRatio = Math.min(window.devicePixelRatio || 1, lite ? 1.25 : 2);
-  const ctx: SceneCtx = { scene, camera, palette, pointer, size, pixelRatio, lite, reduced };
+  const ctx: SceneCtx = { scene, renderer, camera, palette, pointer, size, pixelRatio, lite, reduced };
   const instance = factory(ctx);
 
   const resize = () => {

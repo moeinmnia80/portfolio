@@ -7,7 +7,11 @@ const scenes = {
   wave: () => import("./scenes/wave").then((m) => m.wave),
   warp: () => import("./scenes/warp").then((m) => m.warp),
   sea: () => import("./scenes/sea").then((m) => m.sea),
-  graph: () => import("./scenes/graph").then((m) => m.graph),
+  silk: () => import("./scenes/silk").then((m) => m.silk),
+  grain: () => import("./scenes/grain").then((m) => m.grain),
+  terrain: () => import("./scenes/terrain").then((m) => m.terrain),
+  ripple: () => import("./scenes/ripple").then((m) => m.ripple),
+  mesh: () => import("./scenes/mesh").then((m) => m.mesh),
 } as const;
 
 export type SceneName = keyof typeof scenes;

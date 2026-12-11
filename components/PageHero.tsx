@@ -9,7 +9,11 @@ const stageClass: Record<SceneName, string> = {
   wave: "",
   warp: "",
   sea: "",
-  graph: "",
+  grain: "",
+  silk: "",
+  terrain: "",
+  ripple: "",
+  mesh: "",
 };
 
 /** Hero of a package route: three.js stage behind, title, copy, actions. */
