@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       `/${p.slug}`,
       `/${p.slug}/docs`,
       `/${p.slug}/docs/examples`,
+      ...(p.gallery ? [p.gallery.href] : []),
       ...getDocs(p.slug).map((d) => `/${p.slug}/docs/${d.slug}`),
     ]),
   ];

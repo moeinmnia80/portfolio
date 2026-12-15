@@ -172,6 +172,11 @@
 
 /* ------------------------------- base ------------------------------- */
 
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
 html {
   background: var(--ink);
   color: var(--paper);
@@ -445,14 +450,25 @@ body {
     transform 0.6s var(--reveal-ease, cubic-bezier(0.2, 0.7, 0.2, 1))
       var(--d, 0ms);
 }
+/* pinned: panels share one cell; the old one fades out first, then the new one fades in and its items rise */
+[data-pinned="true"] .skill-panel {
+  transition: opacity 0.35s ease 0.12s;
+}
+[data-pinned="true"] .skill-panel[data-on="false"] {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 0.2s;
+  transition-delay: 0ms;
+}
 [data-pinned="true"] .skill-panel[data-on="false"] .skill-in {
   opacity: 0;
-  transform: translate3d(36px, 0, 0);
-  transition-duration: 0.25s;
+  transform: translate3d(0, 28px, 0);
+  transition-duration: 0.2s;
   transition-delay: 0ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  .skill-in {
+  .skill-in,
+  [data-pinned="true"] .skill-panel {
     transition: none;
   }
 }
@@ -481,4 +497,42 @@ body {
     transition: none;
     transform: none;
   }
+}
+
+/* Native <dialog> of the icon browser: scroll lock, and a sheet that rises on phones, a card that fades in on larger screens */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.icon-dialog[open] {
+  animation: dialog-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.icon-dialog[open]::backdrop {
+  animation: dialog-fade 0.2s ease-out;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-dialog[open],
+  .icon-dialog[open]::backdrop {
+    animation: none;
+  }
+}
+
+/* about: dotted texture on the portrait panel, fading out towards the bottom */
+.about-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--on-accent) 24%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 14px 14px;
+  mask-image: linear-gradient(to bottom, #000, transparent 70%);
 }

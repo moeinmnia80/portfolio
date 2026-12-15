@@ -1,12 +1,11 @@
-import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-
-import { PageTransitions } from "@/components/PageTransitions";
-import { site } from "@/data/site";
+import type { Metadata, Viewport } from "next";
 
 import "./globals.css";
+import { site } from "@/data/site";
 import { PerfscopeDev } from "../components/perfscope-dev";
+import { PageTransitions } from "@/components/PageTransitions";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

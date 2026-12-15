@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 
-import { Button } from "../../ui-lib/button";
-import { ButtonGroup } from "../../ui-lib/button-group";
-import { IconButton } from "../../ui-lib/icon-button";
+import "../css/actions.css";
 import { Link } from "../../ui-lib/link";
+import { Button } from "../../ui-lib/button";
 import { Toggle } from "../../ui-lib/toggle";
+import { IconButton } from "../../ui-lib/icon-button";
+import { ButtonGroup } from "../../ui-lib/button-group";
 import { ToggleGroup, ToggleGroupItem } from "../../ui-lib/toggle-group";
 
 export function ButtonVariants() {

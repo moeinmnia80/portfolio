@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+/** the look of every action button of the icon demos (copy, download) */
+export const actionClass = "label border border-line px-3 py-2 text-dim transition hover:border-accent hover:text-paper";
+
 /**
  * A copy button whose text is produced at click time (the SVG of an icon lives in the DOM, not in a string).
  * Clipboard access can be refused (insecure context, permissions): then the label says so instead of lying.
@@ -22,7 +25,7 @@ export function CopyAction({
   return (
     <button
       type="button"
-      className={`label border border-line px-3 py-2 text-dim transition hover:border-accent hover:text-paper ${className}`}
+      className={`${actionClass} ${className}`}
       onClick={async () => {
         const text = getText();
         if (!text) return;

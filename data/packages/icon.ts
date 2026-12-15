@@ -13,6 +13,7 @@ export const icon: Pkg = {
   palette: "sabzeh",
   scene: "silk",
   repo: "https://github.com/moeinmnia80/icon",
+  gallery: { label: "Icons", href: "/icon/icons" },
   install: "npm i @moeinmnia/icon",
   npm: "@moeinmnia/icon",
   examples: {
@@ -42,7 +43,7 @@ export const icon: Pkg = {
     text: "Every icon is a tiny React component that follows currentColor. Import it from the style you want, or copy just that icon into your own repo with one command and drop the dependency entirely.",
   },
   facts: [
-    { value: "6", label: "styles: linear, bold, outline, twotone, bulk, broken" },
+    { value: String(iconStats.styles.length), label: `style${iconStats.styles.length === 1 ? "" : "s"} with icons: ${iconStats.styles.join(", ")}` },
     {
       value: String(iconStats.icons),
       label: iconStats.consistent ? "icons per style, all synced from one Figma file" : "icons, synced from one Figma file",

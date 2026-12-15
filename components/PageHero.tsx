@@ -1,5 +1,5 @@
-import { HoverRoll, Reveal, SplitText } from "@moeinmnia/motion/react";
 import type { ReactNode } from "react";
+import { HoverRoll, Reveal, SplitText } from "@moeinmnia/motion/react";
 
 import { ThreeStage, type SceneName } from "@/components/three/ThreeStage";
 

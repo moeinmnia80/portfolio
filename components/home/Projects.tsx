@@ -1,10 +1,9 @@
 "use client";
 
-import { HoverRoll, Reveal, SplitText } from "@moeinmnia/motion/react";
 import { useId, useRef, useState } from "react";
+import { HoverRoll, Reveal, SplitText } from "@moeinmnia/motion/react";
 
 import { projects } from "@/data/projects";
-
 import { CinmaxArt, WarehouseArt } from "./ProjectArt";
 
 const art: Record<string, () => React.ReactNode> = { cinmax: CinmaxArt, warehouse: WarehouseArt };

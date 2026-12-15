@@ -1,3 +1,4 @@
+import { uiMeta } from "../docs/ui-meta.generated";
 import type { Pkg } from "./types";
 
 export const ui: Pkg = {
@@ -7,7 +8,7 @@ export const ui: Pkg = {
   summary:
     "Zero-dependency, copy-in React components. Native-first, CSS-skinnable and accessible: add only what you need with one command.",
   status: "Released",
-  version: "0.1.0",
+  version: uiMeta.version,
   palette: "banafsh",
   scene: "sphere",
   repo: "https://github.com/moeinmnia80/ui",
@@ -46,8 +47,8 @@ export const ui: Pkg = {
   },
   facts: [
     { value: "0", label: "runtime dependencies; every primitive is built in-house" },
-    { value: "41", label: "components, on 12 tiny primitives you also own" },
-    { value: "5", label: "skins, plus light / dark, RTL and a sharp-corner shape" },
+    { value: String(uiMeta.components), label: `components, on ${uiMeta.primitives} tiny primitives you also own` },
+    { value: String(uiMeta.skins), label: "skins, plus light / dark, RTL and a sharp-corner shape" },
     { value: "MIT", label: "license, like the other packages" },
   ],
   strengths: [

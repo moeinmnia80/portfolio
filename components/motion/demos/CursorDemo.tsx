@@ -1,8 +1,8 @@
 "use client";
 
 import { Cursor } from "@moeinmnia/motion/react";
-import { type CursorVariant } from "@moeinmnia/motion/core";
 import { useEffect, useRef, useState } from "react";
+import { type CursorVariant } from "@moeinmnia/motion/core";
 
 import { Choice, Stage } from "./shared";
 

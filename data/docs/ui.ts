@@ -1,5 +1,6 @@
 import type { DocPage } from "./types";
 import { uiComponentDocs } from "./ui-components";
+import { uiMeta } from "./ui-meta.generated";
 
 const base: DocPage[] = [
   /* ------------------------------------------------------------------ Start here */
@@ -21,7 +22,7 @@ const base: DocPage[] = [
             "Accessible and RTL by default. WAI-ARIA patterns, visible focus, reduced motion and forced colors are handled, and keyboard navigation follows `dir=\"rtl\"`.",
             "Budgeted. Every item has a gzip size budget that CI enforces.",
           ] },
-          { t: "note", text: "Version 0.1.0. 41 components, 12 primitives, 5 skins and 1 base token file, all MIT licensed." },
+          { t: "note", text: `Version ${uiMeta.version}. ${uiMeta.components} components, ${uiMeta.primitives} primitives, ${uiMeta.skins} skins and 1 base token file, all MIT licensed.` },
         ],
       },
       {
@@ -239,7 +240,7 @@ const base: DocPage[] = [
     slug: "components",
     title: "Components",
     group: "Library",
-    lead: "41 components. Every one has its own page in the sidebar, with live examples, the API and the keyboard behavior.",
+    lead: `${uiMeta.components} components. Every one has its own page in the sidebar, with live examples, the API and the keyboard behavior.`,
     sections: [
       {
         id: "actions",

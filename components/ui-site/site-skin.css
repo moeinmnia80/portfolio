@@ -1,0 +1,75 @@
+/* The website's own skin for @moeinmnia/ui: every token points at the site palette (app/globals.css), so the docs
+   chrome (tabs, selects, cards, alerts ...) is built from the real components and still follows each package's
+   palette. Flat and sharp-cornered like the rest of the site. Lives in the skin layer, so no component changes. */
+@layer ui.skin {
+  [data-ui-skin="site"] {
+    --ui-canvas: var(--ink);
+    --ui-bg: var(--ink);
+    --ui-raised: var(--panel);
+    --ui-fg: var(--paper);
+    --ui-muted: var(--panel);
+    --ui-muted-fg: var(--dim);
+    --ui-secondary: var(--panel);
+    --ui-secondary-border: var(--line);
+    --ui-secondary-shadow: none;
+
+    --ui-border: var(--line);
+    --ui-line: color-mix(in srgb, var(--paper) 18%, transparent);
+    --ui-input-border: color-mix(in srgb, var(--paper) 24%, transparent);
+    --ui-border-strong: color-mix(in srgb, var(--paper) 60%, transparent);
+
+    --ui-accent: var(--accent);
+    --ui-accent-2: var(--accent-2);
+    --ui-accent-fg: var(--on-accent);
+    --ui-accent-text: var(--accent);
+    --ui-accent-soft: color-mix(in srgb, var(--accent) 14%, var(--ink));
+    --ui-accent-image: var(--accent);
+    --ui-accent-hover: color-mix(in oklab, var(--accent) 86%, var(--paper));
+    --ui-control-border: transparent;
+    --ui-success: var(--accent-2);
+    --ui-info: var(--accent-2);
+
+    --ui-ring: var(--accent);
+    --ui-focus-ring: 0 0 0 2px var(--ink), 0 0 0 4px var(--accent);
+    --ui-field-ring: var(--ui-focus-ring);
+
+    --ui-radius-sm: 0;
+    --ui-radius-md: 0;
+    --ui-radius-lg: 0;
+    --ui-radius-xl: 0;
+    --ui-radius-pill: 0;
+    --ui-radius-badge: 0;
+
+    --ui-shadow-c: rgb(0 0 0 / 0.6);
+    --ui-shadow-xs: none;
+    --ui-shadow-sm: none;
+    --ui-shadow-md: 0 12px 32px -12px var(--ui-shadow-c);
+    --ui-shadow-lg: 0 24px 60px -20px var(--ui-shadow-c);
+    --ui-shadow-pressed: none;
+    --ui-shadow-fill: none;
+    --ui-highlight: 0 0 #0000;
+    --ui-edge: 0 0 #0000;
+    --ui-glow: 0 0 #0000;
+    --ui-overlay: rgb(0 0 0 / 0.6);
+    --ui-overlay-blur: 0px;
+    --ui-bar-w: 2px;
+    --ui-icon-mix: 0%;
+    --ui-wash: 0%;
+
+    --ui-hover-filter: none;
+    --ui-active-filter: none;
+    --ui-hover-border-mix: 0%;
+    --ui-press-x: 0px;
+    --ui-press-y: 0px;
+    --ui-press-scale: 1;
+
+    --ui-font: var(--font-sans);
+    --ui-font-mono: var(--font-mono);
+    --ui-tracking: 0em;
+    --ui-font-weight: 500;
+    --ui-h-sm: 2rem;
+    --ui-h-md: 2.25rem;
+    --ui-h-lg: 2.5rem;
+    --ui-spring: cubic-bezier(0.2, 0, 0, 1);
+  }
+}

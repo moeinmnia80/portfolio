@@ -1,11 +1,4 @@
-import {
-  BufferGeometry,
-  Float32BufferAttribute,
-  Group,
-  Points,
-  ShaderMaterial,
-  Vector2,
-} from "three";
+import { BufferGeometry, Float32BufferAttribute, Group, Points, ShaderMaterial, Vector2 } from "three";
 
 import { rng, type SceneFactory } from "../runtime";
 

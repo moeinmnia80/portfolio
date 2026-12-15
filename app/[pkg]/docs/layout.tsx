@@ -1,10 +1,10 @@
-import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { notFound } from "next/navigation";
 
-import { PackageTabs } from "@/components/package/PackageTabs";
-import { DocsSidebar, type SidebarGroup } from "@/components/package/DocsSidebar";
 import { getDocs } from "@/data/docs";
 import { examplesOf, getPackage } from "@/data/packages";
+import { PackageTabs } from "@/components/package/PackageTabs";
+import { DocsSidebar, type SidebarGroup } from "@/components/package/DocsSidebar";
 
 export default async function DocsLayout({
   children,
@@ -29,7 +29,7 @@ export default async function DocsLayout({
   return (
     <>
       {/* package name, status and Overview / Docs / GitHub: only inside the docs, never on the overview page */}
-      <PackageTabs pkg={{ slug: pkg.slug, name: pkg.name, status: pkg.status, repo: pkg.repo }} />
+      <PackageTabs pkg={{ slug: pkg.slug, name: pkg.name, status: pkg.status, repo: pkg.repo, gallery: pkg.gallery }} />
       <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-10 pb-24 pt-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
         <DocsSidebar base={`/${slug}/docs`} groups={groups} />
         <div className="min-w-0">{children}</div>

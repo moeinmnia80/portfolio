@@ -1,45 +1,22 @@
 "use client";
 
+import { Suspense, useState, type ReactNode } from "react";
+
 import "../ui-lib/ui.css";
-import { useState, type ReactNode } from "react";
+import { pill } from "./pill";
+import { usePrefs } from "./prefs";
+import { getDemo } from "./registry";
+import { LazyMount } from "./LazyMount";
+import { DemoControls } from "./DemoControls";
+import { Skeleton } from "@/components/ui-lib/skeleton";
 
-import { demos } from "./registry";
-import { setPrefs, skins, usePrefs, type Prefs } from "./prefs";
-
-const pill = (on: boolean) =>
-  `border px-2.5 py-1 text-xs transition ${
-    on ? "border-accent text-accent" : "border-line text-dim hover:text-paper"
-  }`;
-
-function Toggle<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: T;
-  options: [T, string][];
-  onChange: (v: T) => void;
-}) {
-  return (
-    <div role="group" aria-label={label} className="flex items-center gap-1">
-      {options.map(([v, text]) => (
-        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)} className={pill(value === v)}>
-          {text}
-        </button>
-      ))}
-    </div>
-  );
+interface Props {
+  id: string;
+  code: ReactNode;
 }
 
-/**
- * One live example: the real component on a stage, a code tab beside it. The toolbar (skin, theme, direction,
- * shape) is shared by every example on the page, and only affects the stage, never the website around it.
- * `code` is rendered on the server (highlighted) and handed in as a slot.
- */
-export function DemoFrame({ id, code }: { id: string; code: ReactNode }) {
-  const Demo = demos[id];
+export function DemoFrame({ id, code }: Props) {
+  const Demo = getDemo(id);
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const prefs = usePrefs();
   if (!Demo) return null;
@@ -55,25 +32,7 @@ export function DemoFrame({ id, code }: { id: string; code: ReactNode }) {
             Code
           </button>
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <label className="flex items-center gap-2 text-xs text-dim">
-            Skin
-            <select
-              value={prefs.skin}
-              onChange={(e) => setPrefs({ skin: e.target.value })}
-              className="border border-line bg-ink px-2 py-1 text-xs text-paper"
-            >
-              {skins.map(([v, l]) => (
-                <option key={v} value={v}>
-                  {l}
-                </option>
-              ))}
-            </select>
-          </label>
-          <Toggle<Prefs["theme"]> label="Theme" value={prefs.theme} onChange={(theme) => setPrefs({ theme })} options={[["dark", "Dark"], ["light", "Light"]]} />
-          <Toggle<Prefs["dir"]> label="Direction" value={prefs.dir} onChange={(dir) => setPrefs({ dir })} options={[["ltr", "LTR"], ["rtl", "RTL"]]} />
-          <Toggle<Prefs["shape"]> label="Shape" value={prefs.shape} onChange={(shape) => setPrefs({ shape })} options={[["round", "Round"], ["sharp", "Sharp"]]} />
-        </div>
+        <DemoControls />
       </div>
 
       <div hidden={tab !== "preview"}>
@@ -86,7 +45,11 @@ export function DemoFrame({ id, code }: { id: string; code: ReactNode }) {
           style={{ background: "var(--ui-canvas)", color: "var(--ui-fg)", fontFamily: "var(--ui-font)" }}
           className="flex min-h-44 flex-wrap items-center justify-center gap-4 p-6 text-sm sm:p-10"
         >
-          <Demo />
+          <LazyMount>
+            <Suspense fallback={<Skeleton aria-hidden="true" style={{ minHeight: "7rem", width: "100%" }} />}>
+              <Demo />
+            </Suspense>
+          </LazyMount>
         </div>
       </div>
       <div hidden={tab !== "code"} className="[&>div]:border-0">

@@ -3,12 +3,9 @@
 import { useId, useMemo, useState } from "react";
 import type { IconStyle } from "@moeinmnia/icon";
 
-import { hasStyles, styleIds, styleMeta, type CompactCatalog } from "@/lib/icon-meta";
-
+import { pill } from "./utils";
 import { CopyAction } from "./CopyAction";
-
-const pill = (on: boolean) =>
-  `border px-2.5 py-1 text-xs transition ${on ? "border-accent text-accent" : "border-line text-dim hover:text-paper"}`;
+import { hasStyles, styleIds, styleMeta, type CompactCatalog } from "@/lib/icon-meta";
 
 /** quote a shell argument only when it needs it */
 const sh = (s: string) => (/^[\w./@:+-]+$/.test(s) ? s : `'${s.replace(/'/g, `'\\''`)}'`);
@@ -22,7 +19,7 @@ const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x
 /** Pick icons and styles, get the exact command and the files it writes. Mirrors what bin/cli.mjs does. */
 export function CliBuilder({ catalog }: { catalog: CompactCatalog }) {
   const [picked, setPicked] = useState<string[]>(() => catalog.entries.slice(0, 2).map((e) => e.slug));
-  const [styles, setStyles] = useState<IconStyle[]>(["bold"]);
+  const [styles, setStyles] = useState<IconStyle[]>(() => (styleIds[0] ? [styleIds[0]] : []));
   const [out, setOut] = useState(DEFAULT_OUT);
   const [force, setForce] = useState(false);
   const [q, setQ] = useState("");

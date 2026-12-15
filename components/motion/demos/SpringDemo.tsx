@@ -1,7 +1,7 @@
 "use client";
 
-import { spring, type Spring } from "@moeinmnia/motion/core";
 import { useEffect, useRef, useState } from "react";
+import { spring, type Spring } from "@moeinmnia/motion/core";
 
 import { Stage } from "./shared";
 

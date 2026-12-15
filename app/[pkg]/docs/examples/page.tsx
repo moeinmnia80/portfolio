@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { getPackage, packages } from "@/data/packages";
 import { liveExamples } from "@/components/package/examples/registry";
 import { UpcomingExamples } from "@/components/package/examples/UpcomingExamples";
-import { getPackage, packages } from "@/data/packages";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => packages.map((p) => ({ pkg: p.slug }));
 
-type Props = { params: Promise<{ pkg: string }> };
+interface Props {
+  params: Promise<{ pkg: string }>;
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPackage((await params).pkg);

@@ -1,29 +1,29 @@
 import type { ReactNode } from "react";
 
-import { SplitDemo } from "./SplitDemo";
-import { HoverRollDemo } from "./HoverRollDemo";
-import { TypeLoopDemo } from "./TypeLoopDemo";
-import { ScrambleDemo } from "./ScrambleDemo";
-import { ScrollFillDemo } from "./ScrollFillDemo";
-import { TextUtilsDemo } from "./TextUtilsDemo";
-import { ImageRevealDemo } from "./ImageRevealDemo";
-import { CompareDemo } from "./CompareDemo";
-import { ParallaxDemo } from "./ParallaxDemo";
-import { RevealDemo } from "./RevealDemo";
-import { CountDemo } from "./CountDemo";
 import { DrawDemo } from "./DrawDemo";
-import { MarqueeDemo } from "./MarqueeDemo";
-import { CursorDemo } from "./CursorDemo";
-import { MagneticDemo } from "./MagneticDemo";
 import { TiltDemo } from "./TiltDemo";
 import { DragDemo } from "./DragDemo";
-import { SpringDemo } from "./SpringDemo";
 import { GyroDemo } from "./GyroDemo";
-import { Carousel3DDemo } from "./Carousel3DDemo";
-import { CollapseDemo } from "./CollapseDemo";
 import { TabsDemo } from "./TabsDemo";
 import { DockDemo } from "./DockDemo";
+import { SplitDemo } from "./SplitDemo";
+import { CountDemo } from "./CountDemo";
+import { RevealDemo } from "./RevealDemo";
+import { CursorDemo } from "./CursorDemo";
+import { SpringDemo } from "./SpringDemo";
+import { CompareDemo } from "./CompareDemo";
+import { MarqueeDemo } from "./MarqueeDemo";
 import { ShimmerDemo } from "./ShimmerDemo";
+import { TypeLoopDemo } from "./TypeLoopDemo";
+import { ScrambleDemo } from "./ScrambleDemo";
+import { ParallaxDemo } from "./ParallaxDemo";
+import { MagneticDemo } from "./MagneticDemo";
+import { CollapseDemo } from "./CollapseDemo";
+import { HoverRollDemo } from "./HoverRollDemo";
+import { TextUtilsDemo } from "./TextUtilsDemo";
+import { ScrollFillDemo } from "./ScrollFillDemo";
+import { Carousel3DDemo } from "./Carousel3DDemo";
+import { ImageRevealDemo } from "./ImageRevealDemo";
 
 /** demo id (same id as its entry in ../registry.ts) -> the demo component */
 export const demos: Record<string, () => ReactNode> = {

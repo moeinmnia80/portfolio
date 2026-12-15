@@ -1,7 +1,7 @@
 import { HoverRoll, Reveal, SplitText, Spotlight, Stagger } from "@moeinmnia/motion/react";
 
-import { CopyChip } from "@/components/CopyChip";
 import { contacts } from "@/data/site";
+import { CopyChip } from "@/components/CopyChip";
 
 export function Contact() {
   return (

@@ -1,7 +1,7 @@
 "use client";
 
-import { ImageReveal } from "@moeinmnia/motion/react";
 import { useState } from "react";
+import { ImageReveal } from "@moeinmnia/motion/react";
 
 import { Choice, Replay, Stage, demoImages } from "./shared";
 

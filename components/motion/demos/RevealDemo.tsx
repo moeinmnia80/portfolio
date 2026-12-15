@@ -1,7 +1,7 @@
 "use client";
 
-import { Stagger } from "@moeinmnia/motion/react";
 import { useState } from "react";
+import { Stagger } from "@moeinmnia/motion/react";
 
 import { Choice, Stage } from "./shared";
 

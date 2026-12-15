@@ -1,7 +1,13 @@
-import { HoverRoll, Magnetic, Reveal, SplitText, TypeLoop } from "@moeinmnia/motion/react";
+import {
+  HoverRoll,
+  Magnetic,
+  Reveal,
+  SplitText,
+  TypeLoop,
+} from "@moeinmnia/motion/react";
 
-import { HeroCanvas } from "@/components/HeroCanvas";
 import { site } from "@/data/site";
+import { HeroCanvas } from "@/components/HeroCanvas";
 
 export function Hero() {
   return (
@@ -31,15 +37,25 @@ export function Hero() {
             I am Moein, a fullstack developer. I{" "}
             <TypeLoop
               className="text-paper"
-              words={["design interfaces.", "build APIs.", "ship AI agents.", "publish tiny packages."]}
+              words={[
+                "design interfaces.",
+                "build APIs.",
+                "ship AI agents.",
+                "publish tiny packages.",
+              ]}
               speed={60}
               pause={1600}
               delay={900}
             />
           </Reveal>
           <Reveal delay={420} className="mt-6">
-            <p className="label text-paper/90">{site.stackLine.replace(/\s{2,}/g, " ")}</p>
-            <ul className="label mt-3 flex flex-wrap gap-x-4 gap-y-2 text-dim" aria-label="AI engineering focus">
+            <p className="label text-paper/90">
+              {site.stackLine.replace(/\s{2,}/g, " ")}
+            </p>
+            <ul
+              className="label mt-3 flex flex-wrap gap-x-4 gap-y-2 text-dim"
+              aria-label="AI engineering focus"
+            >
               {site.aiLine.map((item) => (
                 <li key={item} className="flex items-center gap-4">
                   {item}
@@ -50,7 +66,10 @@ export function Hero() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={520} className="mt-8 flex flex-wrap items-center gap-4">
+          <Reveal
+            delay={520}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
             <Magnetic>
               <a href="#work" className="btn-accent label">
                 <HoverRoll parent="a" step={12}>
@@ -58,7 +77,10 @@ export function Hero() {
                 </HoverRoll>
               </a>
             </Magnetic>
-            <a href="#contact" className="label border border-line px-6 py-4 transition hover:bg-paper hover:text-ink">
+            <a
+              href="#contact"
+              className="label border border-line px-6 py-4 transition hover:bg-paper hover:text-ink"
+            >
               <HoverRoll parent="a" step={12} to="Say hello">
                 Contact me
               </HoverRoll>

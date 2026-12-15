@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import type { PageTransitionVariant } from "@moeinmnia/motion/core";
 import { usePageLinks } from "@moeinmnia/motion/react";
+import type { PageTransitionVariant } from "@moeinmnia/motion/core";
 
 const segs = (p: string) => p.split("?")[0]!.split("/").filter(Boolean);
 

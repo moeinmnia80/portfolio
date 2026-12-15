@@ -1,8 +1,8 @@
 import type { ComponentType } from "react";
 
+import { UiExamples } from "@/components/ui-demo/UiExamples";
 import { IconExamples } from "@/components/icon-demo/IconExamples";
 import { MotionExamples } from "@/components/motion/MotionExamples";
-import { UiExamples } from "@/components/ui-demo/UiExamples";
 
 /**
  * The examples page of every package that has live ones. Packages that are not listed here get the list of

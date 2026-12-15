@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Reveal, SplitText, Spotlight, Stagger } from "@moeinmnia/motion/react";
 
-import { DocCard } from "@/components/package/docs/DocCard";
 import { getDocs } from "@/data/docs";
+import { DocCard } from "@/components/package/docs/DocCard";
 import { examplesOf, getPackage, packages } from "@/data/packages";
 
 export const dynamicParams = false;

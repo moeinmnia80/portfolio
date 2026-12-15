@@ -1,21 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useCopy } from "@/lib/use-copy";
 
-export function CopyButton({ text }: { text: string }) {
-  const [done, setDone] = useState(false);
+interface Props {
+  text: string;
+}
+
+export function CopyButton({ text }: Props) {
+  const { copied, copy } = useCopy();
+
   return (
-    <button
-      type="button"
-      aria-label="Copy to clipboard"
-      className="label border-l border-line px-4 py-3.5 text-dim transition hover:text-paper"
-      onClick={async () => {
-        await navigator.clipboard?.writeText(text);
-        setDone(true);
-        setTimeout(() => setDone(false), 1400);
-      }}
-    >
-      {done ? "Copied" : "Copy"}
+    <button type="button" aria-label="Copy to clipboard" className="label border-l border-line px-4 py-3.5 text-dim transition hover:text-paper" onClick={() => copy(text)}>
+      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>
   );
 }

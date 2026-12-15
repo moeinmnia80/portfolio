@@ -1,15 +1,4 @@
-import {
-  AdditiveBlending,
-  BufferGeometry,
-  Float32BufferAttribute,
-  Group,
-  Plane,
-  Points,
-  Raycaster,
-  ShaderMaterial,
-  Vector2,
-  Vector3,
-} from "three";
+import { AdditiveBlending, BufferGeometry, Float32BufferAttribute, Group, Plane, Points, Raycaster, ShaderMaterial, Vector2, Vector3 } from "three";
 
 import { rng, type SceneFactory } from "../runtime";
 

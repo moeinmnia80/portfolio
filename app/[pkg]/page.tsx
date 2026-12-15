@@ -13,7 +13,9 @@ export const dynamicParams = false;
 export const generateStaticParams = () =>
   packages.map((p) => ({ pkg: p.slug }));
 
-type Props = { params: Promise<{ pkg: string }> };
+interface Props {
+  params: Promise<{ pkg: string }>;
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPackage((await params).pkg);

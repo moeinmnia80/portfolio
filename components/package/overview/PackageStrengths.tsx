@@ -1,9 +1,14 @@
 import { Reveal, Spotlight, Stagger } from "@moeinmnia/motion/react";
 
 import type { Pkg } from "@/data/packages";
+import { StrengthCard } from "./StrengthCard";
 
 /** Why use it: the package's strengths, as cards. */
-export function PackageStrengths({ pkg }: { pkg: Pkg }) {
+interface Props {
+  pkg: Pkg;
+}
+
+export function PackageStrengths({ pkg }: Props) {
   return (
     <section id="strengths" data-section="Strengths" aria-labelledby="strengths-title" className="wrap py-20 md:py-28">
       <p className="label text-accent">Why this package</p>
@@ -13,11 +18,7 @@ export function PackageStrengths({ pkg }: { pkg: Pkg }) {
       <Spotlight selector=".strength" className="mt-10">
         <Stagger step={70} className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
           {pkg.strengths.map(([title, text], i) => (
-            <article key={title} className="strength bg-ink p-6 md:p-7">
-              <span className="label text-accent">0{i + 1}</span>
-              <h3 className="mt-3 text-xl font-semibold tracking-tight">{title}</h3>
-              <p className="mt-2 text-sm text-dim">{text}</p>
-            </article>
+            <StrengthCard key={title} index={i} title={title} text={text} />
           ))}
         </Stagger>
       </Spotlight>

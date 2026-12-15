@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 import type { WidgetId } from "@/data/docs/types";
 import { compactCatalog } from "@/lib/icon-catalog";
-
 import { CliBuilder } from "@/components/icon-demo/CliBuilder";
 import { Playground } from "@/components/icon-demo/Playground";
 import { StyleCompare } from "@/components/icon-demo/StyleCompare";

@@ -1,8 +1,8 @@
 "use client";
 
-import { Carousel3D } from "@moeinmnia/motion/react";
-import { cube3d } from "@moeinmnia/motion/core";
 import { useEffect, useRef } from "react";
+import { cube3d } from "@moeinmnia/motion/core";
+import { Carousel3D } from "@moeinmnia/motion/react";
 
 import { Stage } from "./shared";
 

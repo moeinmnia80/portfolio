@@ -1,25 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useCopy } from "@/lib/use-copy";
 
 export function CopyChip({ text, label, className = "" }: { text: string; label: string; className?: string }) {
-  const [done, setDone] = useState(false);
+  const { copied, copy } = useCopy();
   return (
     <button
       type="button"
       className={`label border border-line bg-ink/70 px-3 py-2 text-dim backdrop-blur transition hover:border-accent hover:text-paper ${className}`}
       aria-label={`Copy ${label}`}
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(text);
-          setDone(true);
-          setTimeout(() => setDone(false), 1500);
-        } catch {
-          /* clipboard unavailable: the link itself still works */
-        }
-      }}
+      onClick={() => copy(text)}
     >
-      <span aria-live="polite">{done ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>
   );
 }

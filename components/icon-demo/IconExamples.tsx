@@ -1,9 +1,8 @@
 import { Reveal, SplitText } from "@moeinmnia/motion/react";
 
-import { iconStats } from "@/data/packages/icon-stats.generated";
-import { compactCatalog } from "@/lib/icon-catalog";
-
 import { IconBrowser } from "./IconBrowser";
+import { compactCatalog } from "@/lib/icon-catalog";
+import { iconStats } from "@/data/packages/icon-stats.generated";
 
 /** The examples page of @moeinmnia/icon: the whole set, searchable, in every style. */
 export function IconExamples() {
@@ -16,7 +15,7 @@ export function IconExamples() {
         Every icon, live.
       </SplitText>
       <Reveal as="p" delay={150} className="mt-4 max-w-2xl text-lg text-dim">
-        {iconStats.icons} icon{iconStats.icons === 1 ? "" : "s"}, each in six styles. Search, switch the style, tune the size and
+        {iconStats.icons} icon{iconStats.icons === 1 ? "" : "s"} in {iconStats.styles.join(", ")}. Search, tune the size and
         the stroke, then copy the import, the command that copies the icon into your repo, or the SVG itself.
       </Reveal>
       <section aria-labelledby="browser-h" className="mt-12 border-t border-line py-10">

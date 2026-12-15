@@ -48,4 +48,6 @@ export type Pkg = {
    * components/package/examples/registry.tsx.
    */
   examples?: { nav: string; title: string; text: string };
+  /** a gallery page at /<slug>/icons (only the icon package has one); shows as a third tab */
+  gallery?: { label: string; href: string };
 };

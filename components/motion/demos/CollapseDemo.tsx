@@ -1,7 +1,7 @@
 "use client";
 
-import { Collapse } from "@moeinmnia/motion/react";
 import { useState } from "react";
+import { Collapse } from "@moeinmnia/motion/react";
 
 import { Stage } from "./shared";
 

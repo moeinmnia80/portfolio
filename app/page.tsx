@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
 
-import { About } from "@/components/home/About";
-import { Contact } from "@/components/home/Contact";
+import { Shell } from "@/components/Shell";
 import { Hero } from "@/components/home/Hero";
+import { About } from "@/components/home/About";
+import { Skills } from "@/components/home/Skills";
+import { Contact } from "@/components/home/Contact";
 import { Packages } from "@/components/home/Packages";
 import { Projects } from "@/components/home/Projects";
 import { Services } from "@/components/home/Services";
-import { Skills } from "@/components/home/Skills";
 import { PageMarquee } from "@/components/PageMarquee";
-import { Shell } from "@/components/Shell";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const roles = [
-  "Fullstack Developer", "React", "TypeScript", "Next.js", "Node.js", "SQL / NoSQL",
-  "Prompt Eng", "Context", "Agent", "Harness",
+  "Fullstack Developer",
+  "React",
+  "TypeScript",
+  "Next.js",
+  "Node.js",
+  "SQL / NoSQL",
+  "Prompt Eng",
+  "Context",
+  "Agent",
+  "Harness",
 ];
 
 export default function Home() {

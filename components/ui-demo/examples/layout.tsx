@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../../ui-lib/accordion";
-import { AspectRatio } from "../../ui-lib/aspect-ratio";
+import "../css/layout.css";
 import { Button } from "../../ui-lib/button";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../ui-lib/card";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../ui-lib/collapsible";
-import { ScrollArea } from "../../ui-lib/scroll-area";
 import { Separator } from "../../ui-lib/separator";
+import { ScrollArea } from "../../ui-lib/scroll-area";
+import { AspectRatio } from "../../ui-lib/aspect-ratio";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../ui-lib/tabs";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../ui-lib/collapsible";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../../ui-lib/accordion";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../ui-lib/card";
 
 export function CardDemo() {
   return (

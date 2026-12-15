@@ -1,7 +1,7 @@
 import { codeToHtml } from "shiki";
 
-import { Playground } from "./Playground";
 import { entries } from "./registry";
+import { Playground } from "./Playground";
 
 /** The live examples of @moeinmnia/motion. Code is highlighted on the server, the demos run on the client. */
 export async function MotionExamples() {

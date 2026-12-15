@@ -1,13 +1,15 @@
+import { getSpecimens } from "./specimens";
 import { styleMeta } from "@/lib/icon-meta";
 
-import { specimens } from "./specimens";
-
-/** The same two icons in all six styles. A server component: the icons arrive as plain SVG, no client JavaScript. */
-export function StyleCompare() {
+/** The same two icons in every style the release carries. A server component: the icons arrive as plain SVG, no client JavaScript. */
+export async function StyleCompare() {
+  const specimens = await getSpecimens();
   return (
     <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
       {styleMeta.map((s) => {
-        const { Heart, Camera } = specimens[s.id];
+        const found = specimens[s.id];
+        if (!found) return null;
+        const { Heart, Camera } = found;
         return (
           <li key={s.id} className="grid gap-4 bg-ink p-5">
             <div className="flex items-center justify-center gap-6 border border-line bg-panel py-6 text-paper">

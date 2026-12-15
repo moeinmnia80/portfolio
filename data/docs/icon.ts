@@ -22,7 +22,7 @@ export const iconDocs: DocPage[] = [
             "Typed. Every export is an `IconComponent` with `IconProps`, which extend the props of an `<svg>`.",
             "A CLI copies the icons you pick into your own codebase. After that the package is optional.",
           ] },
-          { t: "note", text: `The catalog holds ${iconStats.icons} icon${iconStats.icons === 1 ? "" : "s"} at the moment, each in every style. The icon browser and every count on this site are read from the catalog that ships with the package, so they follow each release.` },
+          { t: "note", text: `The catalog holds ${iconStats.icons} icon${iconStats.icons === 1 ? "" : "s"} at the moment, in ${iconStats.styles.join(", ")}. The other style entry points ship with the package but stay empty until those styles are published. The icon browser and every count on this site are read from the catalog that ships with the package, so they follow each release.` },
         ],
       },
       {

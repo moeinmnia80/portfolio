@@ -1,0 +1,9 @@
+/* CSS of the live examples in examples/forms.tsx that the docs chrome does not already load. */
+@import "../../ui-lib/checkbox.css";
+@import "../../ui-lib/field.css";
+@import "../../ui-lib/input-group.css";
+@import "../../ui-lib/label.css";
+@import "../../ui-lib/radio-group.css";
+@import "../../ui-lib/slider.css";
+@import "../../ui-lib/switch.css";
+@import "../../ui-lib/textarea.css";

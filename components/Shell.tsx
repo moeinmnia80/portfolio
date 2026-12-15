@@ -1,15 +1,14 @@
-import { ScrollProgress } from "@moeinmnia/motion/react";
 import type { ReactNode } from "react";
+import { ScrollProgress } from "@moeinmnia/motion/react";
 
+import { Nav } from "./Nav";
+import { Footer } from "./Footer";
+import { site } from "@/data/site";
 import { getDocs } from "@/data/docs";
 import { packages } from "@/data/packages";
-import { site } from "@/data/site";
-import { formatCount, getDownloads } from "@/lib/npm";
-
 import { Breadcrumbs } from "./Breadcrumbs";
-import { Footer } from "./Footer";
-import { Nav } from "./Nav";
 import { SectionRail } from "./SectionRail";
+import { formatCount, getDownloads } from "@/lib/npm";
 
 /** path -> label for the breadcrumbs, built from the same data that builds the routes */
 const crumbLabels = (): Record<string, string> => {

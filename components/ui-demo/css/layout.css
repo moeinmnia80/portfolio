@@ -1,0 +1,3 @@
+/* CSS of the live examples in examples/layout.tsx that the docs chrome does not already load. */
+@import "../../ui-lib/accordion.css";
+@import "../../ui-lib/aspect-ratio.css";

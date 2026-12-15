@@ -5,13 +5,6 @@ import { useEffect, useRef, useState } from "react";
 
 type Item = { id: string; title: string };
 
-/**
- * Right-edge progress rail. Every `<section data-section="Title" id="…">` inside <main> becomes a
- * numbered marker. The line fills as you scroll and reaches each number exactly when its section
- * reaches the reading line; the current number lights up. Hidden below `lg` (the top progress bar
- * remains). Scroll work is one rAF-throttled handler that writes a CSS variable: no React re-render
- * per frame, only when the active section changes.
- */
 export function SectionRail() {
   const pathname = usePathname();
   const [items, setItems] = useState<Item[]>([]);

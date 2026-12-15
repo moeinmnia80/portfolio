@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Reveal, SplitText, Spotlight, Stagger } from "@moeinmnia/motion/react";
 
-import { PageMarquee } from "@/components/PageMarquee";
 import { Shell } from "@/components/Shell";
+import { PageMarquee } from "@/components/PageMarquee";
 import { packages, statusOrder } from "@/data/packages";
 
 export const metadata: Metadata = {

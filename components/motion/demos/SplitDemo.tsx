@@ -1,7 +1,7 @@
 "use client";
 
-import { SplitText } from "@moeinmnia/motion/react";
 import { useState } from "react";
+import { SplitText } from "@moeinmnia/motion/react";
 
 import { Choice, Replay, Stage } from "./shared";
 

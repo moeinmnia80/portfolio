@@ -1,11 +1,10 @@
 import { Reveal } from "@moeinmnia/motion/react";
 
-import type { Block, DocSection } from "@/data/docs";
+import { widgets } from "./widgets";
 import { CodeBlock } from "@/components/CodeBlock";
+import type { Block, DocSection } from "@/data/docs";
 import { DemoFrame } from "@/components/ui-demo/DemoFrame";
 import { uiExamples } from "@/data/docs/ui-examples.generated";
-
-import { widgets } from "./widgets";
 
 /** `like this` inside a string becomes <code> */
 export const inline = (text: string) =>

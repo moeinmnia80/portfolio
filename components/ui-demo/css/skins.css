@@ -1,0 +1,6 @@
+/* The skins the preview toolbar can switch to. */
+@import "../../ui-lib/skins/brutal.css";
+@import "../../ui-lib/skins/glass.css";
+@import "../../ui-lib/skins/paper.css";
+@import "../../ui-lib/skins/soft.css";
+@import "../../ui-lib/skins/violet.css";

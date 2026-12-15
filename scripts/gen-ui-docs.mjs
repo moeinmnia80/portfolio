@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const repo = process.argv[2];
-if (!repo) throw new Error("Pass the path of the @moeinmnia/ui repo (for registry/items/*/meta.json).");
+if (!repo) throw new Error("Pass the path of the @moeinmnia/ui repo (for src/components/*/meta.json).");
 const LIB = "components/ui-lib";
 const EXAMPLES = "components/ui-demo/examples";
 
@@ -36,8 +36,11 @@ const elementOf = (txt) => {
 
 /* ----------------------------------------------------------------- components */
 const meta = {};
-for (const d of fs.readdirSync(path.join(repo, "registry/items"))) {
-  const f = path.join(repo, "registry/items", d, "meta.json");
+// the ui repo keeps the hand-written source in src/components/<name>/ (meta.json + files); registry/ is generated
+const META_ROOT = path.join(repo, "src/components");
+if (!fs.existsSync(META_ROOT)) throw new Error(`Not a @moeinmnia/ui repo (missing ${META_ROOT}).`);
+for (const d of fs.readdirSync(META_ROOT)) {
+  const f = path.join(META_ROOT, d, "meta.json");
   if (fs.existsSync(f)) meta[d] = JSON.parse(fs.readFileSync(f, "utf8"));
 }
 
@@ -148,6 +151,7 @@ export const uiApi: Record<string, UiApi> = ${JSON.stringify(api, null, 1)};
 
 /* ----------------------------------------------------------------- examples */
 const examples = {};
+const exampleGroups = {};
 if (fs.existsSync(EXAMPLES)) {
   for (const file of fs.readdirSync(EXAMPLES).filter((f) => f.endsWith(".tsx")).sort()) {
     const sf = parse(path.join(EXAMPLES, file));
@@ -181,9 +185,26 @@ if (fs.existsSync(EXAMPLES)) {
         lines.push(`import ${bits} from "${from}";`);
       }
       const prefix = /use(State|Id|Ref|Effect|Callback|Memo)\b/.test(body) ? '"use client";\n\n' : "";
+      exampleGroups[st.name.text] = file.replace(/\.tsx$/, "");
       examples[st.name.text] = `${prefix}${lines.join("\n")}${lines.length ? "\n\n" : ""}${body.replace(/^export function/, "export default function")}`;
     }
   }
 }
-fs.writeFileSync("data/docs/ui-examples.generated.ts", `${banner}export const uiExamples: Record<string, string> = ${JSON.stringify(examples, null, 1)};\n`);
+fs.writeFileSync(
+  "data/docs/ui-examples.generated.ts",
+  `${banner}export const uiExamples: Record<string, string> = ${JSON.stringify(examples, null, 1)};\n\n/** which file of components/ui-demo/examples holds each example: the demos are code-split per file */\nexport const uiExampleGroups: Record<string, string> = ${JSON.stringify(exampleGroups, null, 1)};\n`,
+);
+
+/* ----------------------------------------------------------------- package facts (never hand-typed) */
+const count = (dir) => fs.readdirSync(path.join(repo, dir), { withFileTypes: true }).filter((d) => d.isDirectory()).length;
+const pkgJson = JSON.parse(fs.readFileSync(path.join(repo, "package.json"), "utf8"));
+const quickstarts = Object.entries(meta).filter(([, m]) => m.usage).map(([slug, m]) => ({ slug, usage: m.usage }));
+fs.writeFileSync(
+  "data/docs/ui-meta.generated.ts",
+  `${banner}export const uiMeta = ${JSON.stringify(
+    { version: pkgJson.version, components: count("src/components"), primitives: count("src/primitives"), skins: count("src/skins"), quickstarts },
+    null,
+    1,
+  )} as const;\n`,
+);
 console.log(`${Object.keys(api).length} components, ${Object.keys(examples).length} examples`);

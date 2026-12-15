@@ -1,9 +1,8 @@
-import { Reveal, SplitText } from "@moeinmnia/motion/react";
 import Link from "next/link";
-
-import { uiComponentDocs } from "@/data/docs/ui-components";
+import { Reveal, SplitText } from "@moeinmnia/motion/react";
 
 import { SkinShowcase } from "./SkinShowcase";
+import { uiComponentDocs } from "@/data/docs/ui-components";
 
 const order = ["Actions", "Forms", "Overlays", "Layout", "Navigation", "Feedback"];
 

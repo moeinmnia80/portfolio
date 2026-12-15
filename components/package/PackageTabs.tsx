@@ -5,27 +5,28 @@ import { usePathname } from "next/navigation";
 import { MorphTabs } from "@moeinmnia/motion/react";
 
 import type { Pkg } from "@/data/packages";
+import { STATUS_TONE } from "@/constants/package";
 
-const tone: Record<Pkg["status"], string> = {
-  Released: "text-accent-2 border-accent-2/40",
-  "In development": "text-accent border-accent/40",
-  Planned: "text-dim border-line",
-};
 
 /** Overview / Docs of one package (examples live inside the docs). The active tab is a sliding block (MorphTabs). */
-export function PackageTabs({ pkg }: { pkg: Pick<Pkg, "slug" | "name" | "status" | "repo"> }) {
+interface Props {
+  pkg: Pick<Pkg, "slug" | "name" | "status" | "repo" | "gallery">;
+}
+
+export function PackageTabs({ pkg }: Props) {
   const pathname = usePathname();
   const tabs = [
     ["Overview", `/${pkg.slug}`],
     ["Docs", `/${pkg.slug}/docs`],
+    ...(pkg.gallery ? ([[pkg.gallery.label, pkg.gallery.href]] as const) : []),
   ] as const;
-  const isActive = (href: string) => (href === `/${pkg.slug}` ? pathname === href : pathname.startsWith(href));
+  const isActive = (href: string) => (href === `/${pkg.slug}` || href === pkg.gallery?.href ? pathname === href : pathname.startsWith(href));
 
   return (
     <div className="wrap mt-5 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
       <div className="flex items-center gap-3">
         <span className="font-mono text-lg">{pkg.name}</span>
-        <span className={`label border px-2 py-1 text-[10px] ${tone[pkg.status]}`}>{pkg.status}</span>
+        <span className={`label border px-2 py-1 text-[10px] ${STATUS_TONE[pkg.status]}`}>{pkg.status}</span>
       </div>
       <div className="flex items-center gap-2">
         <MorphTabs

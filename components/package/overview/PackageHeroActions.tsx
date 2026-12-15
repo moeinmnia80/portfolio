@@ -1,6 +1,6 @@
-import { CopyButton } from "@/components/CopyButton";
-import { HeroLink } from "@/components/PageHero";
 import type { Pkg } from "@/data/packages";
+import { HeroLink } from "@/components/PageHero";
+import { CopyButton } from "@/components/CopyButton";
 
 /** The same three actions on every package: install chip (once published), docs, the package's own repo. */
 export function PackageHeroActions({ pkg }: { pkg: Pkg }) {
@@ -15,6 +15,7 @@ export function PackageHeroActions({ pkg }: { pkg: Pkg }) {
       <HeroLink href={`/${pkg.slug}/docs`} solid>
         Read the docs →
       </HeroLink>
+      {pkg.gallery && <HeroLink href={pkg.gallery.href}>Browse icons →</HeroLink>}
       <HeroLink href={pkg.repo} external>
         GitHub
       </HeroLink>

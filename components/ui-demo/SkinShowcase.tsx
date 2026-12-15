@@ -1,15 +1,14 @@
 "use client";
 
 import "../ui-lib/ui.css";
-
-import { Badge } from "../ui-lib/badge";
-import { Button } from "../ui-lib/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui-lib/card";
-import { Field, FieldLabel } from "../ui-lib/field";
-import { Input } from "../ui-lib/input";
-import { Progress } from "../ui-lib/progress";
-import { Switch } from "../ui-lib/switch";
 import { skins } from "./prefs";
+import { Badge } from "../ui-lib/badge";
+import { Input } from "../ui-lib/input";
+import { Button } from "../ui-lib/button";
+import { Switch } from "../ui-lib/switch";
+import { Progress } from "../ui-lib/progress";
+import { Field, FieldLabel } from "../ui-lib/field";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui-lib/card";
 
 /** The same small screen in every skin: only the `data-ui-skin` attribute differs. */
 export function SkinShowcase() {

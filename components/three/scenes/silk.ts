@@ -1,15 +1,4 @@
-import {
-  BufferGeometry,
-  Color,
-  Float32BufferAttribute,
-  LinearFilter,
-  Mesh,
-  Scene,
-  ShaderMaterial,
-  Vector2,
-  Vector3,
-  WebGLRenderTarget,
-} from "three";
+import { BufferGeometry, Color, Float32BufferAttribute, LinearFilter, Mesh, Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderTarget } from "three";
 
 import type { SceneFactory } from "../runtime";
 

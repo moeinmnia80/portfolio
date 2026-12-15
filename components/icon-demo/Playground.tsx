@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { IconStyle } from "@moeinmnia/icon";
 
-import { styleMeta } from "@/lib/icon-meta";
-
+import { pill } from "./utils";
 import { CopyAction } from "./CopyAction";
-import { specimens } from "./specimens";
+import { styleMeta } from "@/lib/icon-meta";
+import { loadStyle, type IconSet } from "./loaders";
 
 type Tint = "inherit" | "accent" | "accent-2" | "prop";
 
@@ -17,12 +17,10 @@ const tints: [Tint, string][] = [
   ["prop", "color prop"],
 ];
 
-const pill = (on: boolean) =>
-  `border px-2.5 py-1 text-xs transition ${on ? "border-accent text-accent" : "border-line text-dim hover:text-paper"}`;
-
 /** Every prop of an icon on one stage, with the JSX that produces exactly what you see. */
 export function Playground() {
-  const [style, setStyle] = useState<IconStyle>("linear");
+  const [style, setStyle] = useState<IconStyle>(styleMeta[0]?.id ?? "linear");
+  const [sets, setSets] = useState<Partial<Record<IconStyle, IconSet>>>({});
   const [size, setSize] = useState(48);
   const [stroke, setStroke] = useState(1.5);
   const [tint, setTint] = useState<Tint>("inherit");
@@ -30,7 +28,16 @@ export function Playground() {
   const [titled, setTitled] = useState(false);
 
   const paint = styleMeta.find((s) => s.id === style)!.paint;
-  const { Heart } = specimens[style];
+  const Heart = sets[style]?.Heart;
+
+  // one chunk per style, loaded when it is first picked
+  useEffect(() => {
+    let live = true;
+    loadStyle(style).then((mod) => live && setSets((prev) => (prev[style] ? prev : { ...prev, [style]: mod })));
+    return () => {
+      live = false;
+    };
+  }, [style]);
   const cls = tint === "accent" ? "text-accent" : tint === "accent-2" ? "text-accent-2" : undefined;
   const color = tint === "prop" ? "#f43f5e" : undefined;
 
@@ -89,7 +96,7 @@ export function Playground() {
         {paint !== "stroke" && <p className="text-xs text-dim">{styleMeta.find((s) => s.id === style)!.label} is a filled style: strokeWidth has no effect on it.</p>}
       </div>
       <div className="grid min-h-48 place-items-center bg-ink p-8 text-paper">
-        <Heart size={size} strokeWidth={stroke} className={cls} color={color} mirror={mirror} title={titled ? "Favorite" : undefined} />
+        {Heart && <Heart size={size} strokeWidth={stroke} className={cls} color={color} mirror={mirror} title={titled ? "Favorite" : undefined} />}
       </div>
       <div className="flex items-stretch justify-between gap-3 border-t border-line bg-black/40">
         <pre className="min-w-0 flex-1 overflow-x-auto px-5 py-4 font-mono text-[13px] leading-relaxed">{code}</pre>

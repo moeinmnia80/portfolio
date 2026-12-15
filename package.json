@@ -13,7 +13,7 @@
     "gen:ui-docs": "node scripts/gen-ui-docs.mjs ../ui"
   },
   "dependencies": {
-    "@moeinmnia/icon": "^2.0.1",
+    "@moeinmnia/icon": "^2.1.0",
     "@moeinmnia/motion": "^0.6.1",
     "geist": "^1.9.2",
     "next": "^16.4.6",

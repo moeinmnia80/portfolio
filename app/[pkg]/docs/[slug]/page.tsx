@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Reveal, SplitText } from "@moeinmnia/motion/react";
 import { notFound } from "next/navigation";
+import { Reveal, SplitText } from "@moeinmnia/motion/react";
 
-import { DocSections, inline } from "@/components/package/DocRenderer";
 import { getDocs } from "@/data/docs";
 import { getPackage, packages } from "@/data/packages";
+import { DocPager } from "@/components/package/DocPager";
+import { DocSections, inline } from "@/components/package/DocRenderer";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
   packages.flatMap((p) => getDocs(p.slug).map((d) => ({ pkg: p.slug, slug: d.slug })));
 
-type Props = { params: Promise<{ pkg: string; slug: string }> };
+interface Props {
+  params: Promise<{ pkg: string; slug: string }>;
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pkg, slug } = await params;
@@ -45,22 +47,7 @@ export default async function DocPage({ params }: Props) {
       <div className="mt-8">
         <DocSections sections={doc.sections} />
       </div>
-      <nav aria-label="Previous and next page" className="mt-6 grid gap-px bg-line sm:grid-cols-2">
-        {prev ? (
-          <Link href={`/${pkgSlug}/docs/${prev.slug}`} className="bg-ink p-5 transition hover:bg-panel">
-            <span className="label text-dim">← Previous</span>
-            <span className="mt-1 block text-lg font-semibold">{prev.title}</span>
-          </Link>
-        ) : (
-          <span className="hidden bg-ink sm:block" />
-        )}
-        {next && (
-          <Link href={`/${pkgSlug}/docs/${next.slug}`} className="bg-ink p-5 text-right transition hover:bg-panel">
-            <span className="label text-dim">Next →</span>
-            <span className="mt-1 block text-lg font-semibold">{next.title}</span>
-          </Link>
-        )}
-      </nav>
+      <DocPager base={`/${pkgSlug}/docs`} prev={prev} next={next} />
     </article>
   );
 }

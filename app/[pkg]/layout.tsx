@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { notFound } from "next/navigation";
 
 import { Shell } from "@/components/Shell";
 import { getPackage, packages } from "@/data/packages";
